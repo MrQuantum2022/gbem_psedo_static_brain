@@ -1,0 +1,61 @@
+# ==========================================
+# Python / FastAPI Backend
+# ==========================================
+.venv/
+venv/
+env/
+backend/.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ==========================================
+# Node / React / Vite Frontend
+# ==========================================
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+.vite/
+*.local
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ==========================================
+# Large Runtime Logs & Point-Cloud Exports
+# (Clips, FSM graphs, configs, and URDF/STL meshes remain tracked)
+# ==========================================
+backend/storage/logs/*.csv
+backend/storage/exports/*.ply
+backend/storage/exports/*.obj
+backend/storage/exports/*.csv
+backend/storage/exports/*.png
+!backend/storage/**/.gitkeep
+
+# ==========================================
+# Firmware Builds (RP2040 / ESP32)
+# ==========================================
+.pio/
+build/
+*.uf2
+*.bin
+*.elf
+*.hex
+
+# ==========================================
+# Environment Secrets, Editors & OS
+# ==========================================
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db

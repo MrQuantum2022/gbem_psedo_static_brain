@@ -1,0 +1,23 @@
+{
+  "name": "Quadragon V3",
+  "mass_kg": 0.65,
+  "body_length_m": 0.22,
+  "body_width_m": 0.12,
+  "body_height_m": 0.045,
+  "hip_offset_m": 0.032,
+  "femur_length_m": 0.115,
+  "tibia_length_m": 0.115,
+  "control_hz": 50,
+  "joint_order": [
+    "FL_hip", "FL_thigh", "FL_calf",
+    "BL_hip", "BL_thigh", "BL_calf",
+    "BR_hip", "BR_thigh", "BR_calf",
+    "FR_hip", "FR_thigh", "FR_calf"
+  ],
+  "joint_limits_rad": [
+    [-0.65, 0.65], [-1.20, 1.20], [-1.35, 1.35],
+    [-0.65, 0.65], [-1.20, 1.20], [-1.35, 1.35],
+    [-0.65, 0.65], [-1.20, 1.20], [-1.35, 1.35],
+    [-0.65, 0.65], [-1.20, 1.20], [-1.35, 1.35]
+  ]
+}

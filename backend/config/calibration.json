@@ -1,0 +1,21 @@
+{
+  "neutral_pulse_us": 1500,
+  "min_pulse_us": 500,
+  "max_pulse_us": 2500,
+  "pca9685_addr": "0x40",
+  "imu_addr": "0x68",
+  "joints": [
+    {"idx": 0,  "name": "FL_hip",   "pca_pin": 0,  "tca_addr": "0x70", "tca_ch": 2, "zero_offset": 2048, "direction":  1, "sim_sign":  1, "sim_zero_rad": 0.0},
+    {"idx": 1,  "name": "FL_thigh", "pca_pin": 2,  "tca_addr": "0x70", "tca_ch": 3, "zero_offset": 2048, "direction":  1, "sim_sign":  1, "sim_zero_rad": 0.0},
+    {"idx": 2,  "name": "FL_calf",  "pca_pin": 4,  "tca_addr": "0x70", "tca_ch": 4, "zero_offset": 2048, "direction":  1, "sim_sign":  1, "sim_zero_rad": 0.0},
+    {"idx": 3,  "name": "BL_hip",   "pca_pin": 5,  "tca_addr": "0x70", "tca_ch": 5, "zero_offset": 2048, "direction":  1, "sim_sign":  1, "sim_zero_rad": 0.0},
+    {"idx": 4,  "name": "BL_thigh", "pca_pin": 6,  "tca_addr": "0x70", "tca_ch": 6, "zero_offset": 2048, "direction":  1, "sim_sign":  1, "sim_zero_rad": 0.0},
+    {"idx": 5,  "name": "BL_calf",  "pca_pin": 7,  "tca_addr": "0x70", "tca_ch": 7, "zero_offset": 2048, "direction":  1, "sim_sign":  1, "sim_zero_rad": 0.0},
+    {"idx": 6,  "name": "BR_hip",   "pca_pin": 8,  "tca_addr": "0x71", "tca_ch": 2, "zero_offset": 2048, "direction": -1, "sim_sign": -1, "sim_zero_rad": 0.0},
+    {"idx": 7,  "name": "BR_thigh", "pca_pin": 9,  "tca_addr": "0x71", "tca_ch": 3, "zero_offset": 2048, "direction": -1, "sim_sign": -1, "sim_zero_rad": 0.0},
+    {"idx": 8,  "name": "BR_calf",  "pca_pin": 10, "tca_addr": "0x71", "tca_ch": 4, "zero_offset": 2048, "direction": -1, "sim_sign": -1, "sim_zero_rad": 0.0},
+    {"idx": 9,  "name": "FR_hip",   "pca_pin": 12, "tca_addr": "0x71", "tca_ch": 5, "zero_offset": 2048, "direction": -1, "sim_sign": -1, "sim_zero_rad": 0.0},
+    {"idx": 10, "name": "FR_thigh", "pca_pin": 13, "tca_addr": "0x71", "tca_ch": 6, "zero_offset": 2048, "direction": -1, "sim_sign": -1, "sim_zero_rad": 0.0},
+    {"idx": 11, "name": "FR_calf",  "pca_pin": 15, "tca_addr": "0x71", "tca_ch": 7, "zero_offset": 2048, "direction": -1, "sim_sign": -1, "sim_zero_rad": 0.0}
+  ]
+}

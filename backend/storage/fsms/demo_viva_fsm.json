@@ -1,0 +1,65 @@
+{
+  "id": "demo_viva_fsm",
+  "name": "Quadragon Demo FSM (Starter)",
+  "initial_state": "state_3",
+  "nodes": [
+    {
+      "id": "hifi_wave",
+      "position": {
+        "x": -19.24913221313335,
+        "y": -25.13472309035293
+      },
+      "data": {
+        "label": "Hi-Fi Wave",
+        "action_type": "procedural",
+        "preset": "",
+        "params": {},
+        "clip_id": "hifi_wave_starter"
+      }
+    },
+    {
+      "id": "agility_orbit",
+      "position": {
+        "x": -73.43746357422546,
+        "y": 90.66751267439506
+      },
+      "data": {
+        "label": "Agility Revolve",
+        "action_type": "procedural",
+        "preset": "agility_orbit",
+        "params": {
+          "radius_m": 0.028,
+          "freq": 0.55
+        },
+        "clip_id": ""
+      }
+    },
+    {
+      "id": "state_3",
+      "position": {
+        "x": 184.59648322286523,
+        "y": 6.332781401987006
+      },
+      "data": {
+        "label": "State 3",
+        "action_type": "procedural",
+        "clip_id": "hifi_wave_starter",
+        "preset": "look_around",
+        "params": {}
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_hifi_wave_state_3_469",
+      "source": "hifi_wave",
+      "target": "state_3",
+      "data": {
+        "trigger": "hotkey",
+        "threshold": 0.35,
+        "hotkey": "1",
+        "blend_sec": 0.35
+      }
+    }
+  ]
+}
