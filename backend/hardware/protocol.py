@@ -19,6 +19,22 @@ FLAG_SERVO_ENABLE = 1 << 0
 FLAG_ESTOP        = 1 << 1
 FLAG_NEUTRAL      = 1 << 2
 
+# ESP32 VL53L5CX -> PC ToF Packet (131 bytes: 2B hdr + 64 uint16 mm + 1B XOR)
+TOF_HEADER = (0xCC, 0x77)
+TOF_STRUCT = struct.Struct("<2B64HB")
+TOF_SIZE = TOF_STRUCT.size  # 131 bytes
+
+
+def unpack_tof(frame: bytes) -> Optional[List[float]]:
+    if len(frame) != TOF_SIZE:
+        return None
+    if frame[0] != TOF_HEADER[0] or frame[1] != TOF_HEADER[1]:
+        return None
+    if xor_checksum(frame[:-1]) != frame[-1]:
+        return None
+    unpacked = TOF_STRUCT.unpack(frame)
+    # Convert mm -> meters (0 mm invalid readings stay 0.0 and are skipped by ToFProcessor)
+    return [round(v / 1000.0, 3) for v in unpacked[2:66]]
 
 @dataclass
 class RawTelemetry:

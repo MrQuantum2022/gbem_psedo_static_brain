@@ -1,8 +1,15 @@
-"""ESP32 Wi-Fi UDP bridge transport (zero-dongle wireless link to RP2040 UART)."""
+"""ESP32 Wi-Fi UDP bridge transport (RP2040 39B telemetry + VL53L5CX 131B ToF)."""
 import socket
 from typing import List, Optional
 from .base_transport import BaseTransport
-from .protocol import TELEM_SIZE, RawTelemetry, pack_command, unpack_telemetry
+from .protocol import (
+    TELEM_SIZE,
+    TOF_SIZE,
+    RawTelemetry,
+    pack_command,
+    unpack_telemetry,
+    unpack_tof,
+)
 
 
 class ESP32UDPTransport(BaseTransport):
@@ -15,6 +22,7 @@ class ESP32UDPTransport(BaseTransport):
         self._telem_port = 4211
         self._dropped = 0
         self._connected = False
+        self._latest_tof: Optional[List[float]] = None
 
     def connect(self, host: str = "192.168.4.1", cmd_port: int = 4210, telem_port: int = 4211, **kwargs) -> bool:
         self.disconnect()
@@ -54,7 +62,9 @@ class ESP32UDPTransport(BaseTransport):
     def read_telemetry(self) -> Optional[RawTelemetry]:
         if not self.is_connected():
             return None
-        latest: Optional[RawTelemetry] = None
+        latest_rp: Optional[RawTelemetry] = None
+        got_tof = False
+
         while True:
             try:
                 data, _ = self._sock.recvfrom(1024)
@@ -62,13 +72,34 @@ class ESP32UDPTransport(BaseTransport):
                 break
             except Exception:
                 break
+
             if len(data) == TELEM_SIZE:
                 parsed = unpack_telemetry(data)
                 if parsed is not None:
-                    latest = parsed
+                    latest_rp = parsed
                 else:
                     self._dropped += 1
-        return latest
+            elif len(data) == TOF_SIZE:
+                tof = unpack_tof(data)
+                if tof is not None:
+                    self._latest_tof = tof
+                    got_tof = True
+                else:
+                    self._dropped += 1
+
+        if latest_rp is not None:
+            latest_rp.tof_grid = self._latest_tof
+            return latest_rp
+
+        # Allows testing ESP32 + VL53L5CX solo before RP2040 UART is connected
+        if got_tof and self._latest_tof is not None:
+            return RawTelemetry(
+                encoders=[2048] * 12,
+                accel=(0.0, 0.0, 9.81),
+                gyro=(0.0, 0.0, 0.0),
+                tof_grid=self._latest_tof,
+            )
+        return None
 
     def get_stats(self) -> dict:
         return {
